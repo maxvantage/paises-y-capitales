@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Países y capitales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a kid's study tool
+   IDEA a stack of hand-cut school flashcards: shape on the front, answer on the back
+   PICTURE the country silhouette drawn large on a cobalt card; back has a locator map
+   COLOUR white ground, cobalt #2246d0 cards, sunflower shapes, coral accent, green for right
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT title + mode tabs + region chips across the top, the card big beneath, action buttons under it; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1324);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#5b6385,#a9b1d6);--blue:light-dark(#2246d0,#2b4fe0);--blue2:light-dark(#18329c,#1a2f8f);--sun:#ffc83d;--coral:#ff5b4a;--green:light-dark(#11935f,#2ccf8a);--panel:light-dark(#f1f4ff,#1a2038);--line:light-dark(#d6dcf5,#2c3558);--land:light-dark(#d9def0,#2e3656);--sea:light-dark(#eef2ff,#141a30)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding-block:22px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(34px,6vw,50px)/1.05 'Baloo 2',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px}
+.sub{color:var(--soft);margin:4px 0 0}
+.tabs{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:14px}
+.tabs button{border:0;background:none;color:var(--ink);font:800 16px Nunito,sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 18px}
+.chips button{border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Nunito,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;color:var(--soft)}
+.meter{flex:1;height:12px;border-radius:99px;background:var(--panel);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.card{perspective:1400px;cursor:pointer;max-width:720px;margin:0 auto}
+.inner{position:relative;aspect-ratio:5/4;transition:transform .55s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 3px 0 var(--blue2)}
+.front{background:var(--blue);background-image:radial-gradient(circle at 20% 15%,#ffffff22 0 2px,transparent 3px);background-size:26px 26px}
+.front svg.shape{position:absolute;inset:0;width:100%;height:100%}
+.shape path{fill:var(--sun);stroke:#0d1a5a;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(6px 8px 0 #0d1a5a55)}
+.tag{position:absolute;left:18px;top:14px;color:#fff;font:800 15px Nunito,sans-serif;opacity:.85}
+.hintbox{position:absolute;right:14px;bottom:14px;width:34%;min-height:0;border-radius:14px;overflow:hidden;border:3px solid #fff;background:var(--sea)}
+.back{transform:rotateY(180deg);background:var(--bg);border:3px solid var(--blue);display:grid;grid-template-rows:auto 1fr;padding:clamp(16px,3vw,28px);gap:10px}
+.back .name{font:800 clamp(38px,8vw,66px)/1 'Baloo 2',sans-serif;letter-spacing:-.02em;color:var(--blue)}
+:root[data-theme=dark] .back .name{color:#8fa6ff}
+.back .en{color:var(--soft);font-weight:700}
+.back .capl{font-weight:800;color:var(--soft);margin-top:10px}
+.back .cap{font:800 clamp(26px,5vw,40px)/1.1 'Baloo 2',sans-serif;display:flex;align-items:center;gap:10px}
+.star{width:22px;height:22px;flex:none}
+.backgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.loc{border-radius:16px;overflow:hidden;background:var(--sea);border:2px solid var(--line);min-height:150px}
+.loc svg{width:100%;height:100%;display:block}
+.loc .w{fill:var(--land);stroke:var(--sea);stroke-width:.8}
+.loc .hl{fill:var(--coral);stroke:#7a1b12;stroke-width:1}
+.loc circle{fill:none;stroke:var(--coral);stroke-width:3}
+.note{font-size:14px;color:var(--soft);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px auto 0;max-width:720px}
+.btn{border:0;border-radius:14px;font:800 18px Nunito,sans-serif;padding:12px 22px;min-height:52px;cursor:pointer;color:#fff;background:var(--blue);box-shadow:0 3px 0 var(--blue2)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--blue2)}
+.btn.ghost{background:var(--panel);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn.no{background:var(--coral);box-shadow:0 3px 0 #b53327}
+.btn.yes{background:var(--green);box-shadow:0 3px 0 #0b6a44}
+.btn:focus-visible,.opt:focus-visible,.chips button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.keys{text-align:center;color:var(--soft);font-size:14px;margin-top:10px}
+.quiz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.qcard{position:relative;aspect-ratio:5/4;border-radius:26px;background:var(--blue);box-shadow:0 3px 0 var(--blue2);overflow:hidden}
+.qcard svg.shape{position:absolute;inset:0;width:100%;height:100%}
+.qside h2{font:800 28px/1.1 'Baloo 2',sans-serif;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Nunito,sans-serif;padding:12px 16px;border-radius:14px;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{background:var(--coral);border-color:var(--coral);color:#fff}
+.opt:disabled{cursor:default}
+.type{display:flex;gap:8px}
+.type input{flex:1;font:700 18px Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:52px}
+.type input:focus{outline:none;border-color:var(--blue)}
+.fb{margin-top:12px;font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--coral)}
+.done{display:grid;gap:4px;margin:12px 0;padding:12px 16px;border-radius:14px;background:var(--panel)}
+.score{display:flex;gap:18px;flex-wrap:wrap;font-weight:800;margin-bottom:12px;color:var(--soft)}
+.score b{color:var(--ink);font-size:20px}
+.mode{display:flex;gap:6px;margin-bottom:14px}
+.mode button{border:2px solid var(--line);background:none;color:var(--ink);font:700 14px Nunito,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.mode button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mini{border-radius:18px;background:var(--panel);overflow:hidden}
+.mini .s{background:var(--blue);aspect-ratio:4/3}
+.mini .s svg{width:100%;height:100%;display:block}
+.mini .s path{stroke-width:1.5}
+.mini .t{padding:10px 14px 12px}
+.mini b{font:800 21px/1.1 'Baloo 2',sans-serif;display:block}
+.mini span{color:var(--soft);font-weight:700;font-size:15px}
+.end{text-align:center;padding:40px 16px;border-radius:26px;background:var(--panel)}
+.end h2{font:800 40px/1.05 'Baloo 2',sans-serif;margin:0 0 8px}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
+.miss span{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:700}
+@media(max-width:700px){.quiz{grid-template-columns:minmax(0,1fr)}.backgrid{grid-template-columns:minmax(0,1fr)}.loc{min-height:120px;max-height:150px}.inner{aspect-ratio:4/5}.tabs{width:100%}.tabs button{flex:1;padding:10px 6px}.back .capl{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.inner,.meter i{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Países y capitales</h1>
+      <p class="sub">Los 21 países donde se habla español. Mira la forma, di el país y su capital.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Modo">
+      <button data-tab="cards">Tarjetas</button>
+      <button data-tab="quiz">Prueba</button>
+      <button data-tab="list">Repasar</button>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Región"></div>
+  <main id="view"></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const C=[
+ {c:'MX',es:'México',en:'Mexico',cap:'Ciudad de México',ce:'Mexico City',r:'cam',ca:['mexico','cdmx','mexico city','ciudad de mexico','mexico df']},
+ {c:'GT',es:'Guatemala',en:'Guatemala',cap:'Ciudad de Guatemala',ce:'Guatemala City',r:'cam',ca:['guatemala','guatemala city']},
+ {c:'HN',es:'Honduras',en:'Honduras',cap:'Tegucigalpa',ce:'Tegucigalpa',r:'cam'},
+ {c:'SV',es:'El Salvador',en:'El Salvador',cap:'San Salvador',ce:'San Salvador',r:'cam',a:['salvador']},
+ {c:'NI',es:'Nicaragua',en:'Nicaragua',cap:'Managua',ce:'Managua',r:'cam'},
+ {c:'CR',es:'Costa Rica',en:'Costa Rica',cap:'San José',ce:'San José',r:'cam'},
+ {c:'PA',es:'Panamá',en:'Panama',cap:'Ciudad de Panamá',ce:'Panama City',r:'cam',ca:['panama','panama city']},
+ {c:'CU',es:'Cuba',en:'Cuba',cap:'La Habana',ce:'Havana',r:'car',ca:['habana','havana']},
+ {c:'DO',es:'República Dominicana',en:'Dominican Republic',cap:'Santo Domingo',ce:'Santo Domingo',r:'car',a:['rep dominicana','dominicana']},
+ {c:'PR',es:'Puerto Rico',en:'Puerto Rico',cap:'San Juan',ce:'San Juan',r:'car',note:'Puerto Rico es un territorio de Estados Unidos, pero se habla español.'},
+ {c:'CO',es:'Colombia',en:'Colombia',cap:'Bogotá',ce:'Bogotá',r:'sud'},
+ {c:'VE',es:'Venezuela',en:'Venezuela',cap:'Caracas',ce:'Caracas',r:'sud'},
+ {c:'EC',es:'Ecuador',en:'Ecuador',cap:'Quito',ce:'Quito',r:'sud'},
+ {c:'PE',es:'Perú',en:'Peru',cap:'Lima',ce:'Lima',r:'sud'},
+ {c:'BO',es:'Bolivia',en:'Bolivia',cap:'Sucre y La Paz',ce:'Sucre and La Paz',r:'sud',ca:['sucre','la paz','la paz y sucre','sucre la paz','la paz sucre'],note:'Bolivia tiene dos: Sucre es la capital oficial y La Paz es la sede del gobierno.'},
+ {c:'CL',es:'Chile',en:'Chile',cap:'Santiago',ce:'Santiago',r:'sud',ca:['santiago de chile']},
+ {c:'AR',es:'Argentina',en:'Argentina',cap:'Buenos Aires',ce:'Buenos Aires',r:'sud'},
+ {c:'UY',es:'Uruguay',en:'Uruguay',cap:'Montevideo',ce:'Montevideo',r:'sud'},
+ {c:'PY',es:'Paraguay',en:'Paraguay',cap:'Asunción',ce:'Asunción',r:'sud'},
+ {c:'ES',es:'España',en:'Spain',cap:'Madrid',ce:'Madrid',r:'eu'},
+ {c:'GQ',es:'Guinea Ecuatorial',en:'Equatorial Guinea',cap:'Malabo',ce:'Malabo',r:'eu',note:'Malabo está en la isla de Bioko, arriba de la parte continental.'}
+];
+const BY=Object.fromEntries(C.map(x=>[x.c,x]));
+const REG=[['all','Todos'],['cam','México y Centroamérica'],['car','El Caribe'],['sud','Sudamérica'],['eu','España y África']];
+const store={get(k,d){try{const v=localStorage.getItem('pyc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pyc_'+k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const feat=c=>({type:'MultiPolygon',coordinates:SHAPES[c]});
+const STAR='<svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="var(--coral)"/></svg>';
+
+function shapeSVG(c,w,h,pad,rp){
+  const f=feat(c),p=d3.geoMercator().fitExtent([[pad,pad],[w-(rp||pad),h-pad]],f);
+  return `<svg class="shape" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-label="Silueta de un país"><path d="${d3.geoPath(p)(f)}"/></svg>`;
+}
+function locSVG(c,w,h){
+  const f=feat(c),[[x0,y0],[x1,y1]]=d3.geoBounds(f),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const hw=Math.max((x1-x0)/2+10,26),hh=Math.max((y1-y0)/2+7,18);
+  const frame={type:'MultiPoint',coordinates:[[cx-hw,cy-hh],[cx+hw,cy+hh]]};
+  const p=d3.geoMercator().fitExtent([[4,4],[w-4,h-4]],frame).clipExtent([[0,0],[w,h]]),g=d3.geoPath(p);
+  const world=WORLD.map(m=>`<path class="w" d="${g({type:'MultiPolygon',coordinates:m})||''}"/>`).join('');
+  const b=g.bounds(f),big=Math.max(b[1][0]-b[0][0],b[1][1]-b[0][1]);
+  const [px,py]=p(d3.geoCentroid(f));
+  const ring=big<26?`<circle cx="${px}" cy="${py}" r="${Math.max(13,big/2+8)}"/>`:'';
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-label="Mapa de ubicación">${world}<path class="hl" d="${g(f)}"/>${ring}</svg>`;
+}
+
+let tab=store.get('tab','cards'),reg=store.get('reg','all');
+if(!['cards','quiz','list'].includes(tab))tab='cards';
+if(!REG.some(r=>r[0]===reg))reg='all';
+const pool=()=>C.filter(x=>reg==='all'||x.r===reg).map(x=>x.c);
+const view=document.getElementById('view');
+
+/* ---------- Tarjetas ---------- */
+let D;
+function newDeck(){D={queue:shuffle(pool()),known:[],total:pool().length,flip:false,hint:false}}
+function cards(){
+  if(!D.queue.length){view.innerHTML=`<div class="end"><h2>¡Muy bien!</h2><p>Ya sabes los ${D.total} países de este grupo.</p><button class="btn" data-act="restart">Empezar otra vez</button></div>`;return}
+  const x=BY[D.queue[0]],pct=Math.round(D.known.length/D.total*100);
+  view.innerHTML=`
+  <div class="bar"><span>Sé ${D.known.length} de ${D.total}</span><div class="meter"><i style="width:${pct}%"></i></div><span>Quedan ${D.queue.length}</span></div>
+  <div class="card${D.flip?' flip':''}" id="card" data-act="flip" role="button" tabindex="0" aria-label="Voltear tarjeta">
+    <div class="inner">
+      <div class="face front">
+        <div class="tag">¿Qué país es?</div>
+        ${shapeSVG(x.c,500,400,40,D.hint?190:40)}
+        ${D.hint?`<div class="hintbox loc">${locSVG(x.c,240,170)}</div>`:''}
+      </div>
+      <div class="face back">
+        <div><div class="name">${esc(x.es)}</div><div class="en">${x.en!==x.es?'En inglés: '+esc(x.en):'&nbsp;'}</div></div>
+        <div class="backgrid">
+          <div><div class="capl">Capital</div><div class="cap">${STAR}${esc(x.cap)}</div>${x.note?`<div class="note">${esc(x.note)}</div>`:''}</div>
+          <div class="loc">${locSVG(x.c,320,220)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="acts">${D.flip
+    ?`<button class="btn no" data-act="again">Otra vez</button><button class="btn yes" data-act="know">¡Lo sabía!</button>`
+    :`<button class="btn ghost" data-act="hint">${D.hint?'Ocultar pista':'Pista: ¿dónde está?'}</button><button class="btn" data-act="flip">Voltear</button>`}</div>
+  <div class="keys">Espacio = voltear · ← otra vez · → lo sabía</div>`;
+}
+function cardAct(a){
+  if(a==='flip'){D.flip=!D.flip;document.getElementById('card').classList.toggle('flip',D.flip);
+    view.querySelector('.acts').innerHTML=D.flip?`<button class="btn no" data-act="again">Otra vez</button><button class="btn yes" data-act="know">¡Lo sabía!</button>`:`<button class="btn ghost" data-act="hint">${D.hint?'Ocultar pista':'Pista: ¿dónde está?'}</button><button class="btn" data-act="flip">Voltear</button>`;return}
+  if(a==='hint'){D.hint=!D.hint;return cards()}
+  if(a==='again'){const c=D.queue.shift();D.queue.splice(Math.min(3,D.queue.length),0,c)}
+  if(a==='know'){D.known.push(D.queue.shift())}
+  if(a==='restart')newDeck();
+  D.flip=false;D.hint=false;cards();
+}
+
+/* ---------- Prueba ---------- */
+let Q,qmode=store.get('qmode','choice');
+function newQuiz(){Q={order:shuffle(pool()),i:0,step:'country',right:0,asked:0,streak:0,miss:[],pick:null,typed:'',msg:'',ok:null,firstMiss:false}}
+const best=()=>store.get('best',0);
+function options(x,key){
+  const same=C.filter(y=>y.c!==x.c&&y.r===x.r),rest=C.filter(y=>y.c!==x.c&&y.r!==x.r);
+  const others=shuffle(same).slice(0,2).concat(shuffle(rest)).slice(0,3);
+  return shuffle([x,...others]).map(y=>y[key]);
+}
+function check(x,ans,step){
+  const n=norm(ans);if(!n)return null;
+  const list=step==='country'?[x.es,x.en,...(x.a||[])]:[x.cap,x.ce,...(x.ca||[])];
+  return list.some(s=>norm(s)===n);
+}
+function quiz(){
+  if(Q.i>=Q.order.length){
+    const pct=Math.round(Q.right/Math.max(1,Q.asked)*100);
+    view.innerHTML=`<div class="end"><h2>${pct>=90?'¡Excelente!':pct>=70?'¡Buen trabajo!':'¡Sigue practicando!'}</h2>
+      <p>Acertaste ${Q.right} de ${Q.asked} respuestas (${pct}%).</p>
+      ${Q.miss.length?`<p><b>Para repasar:</b></p><div class="miss">${[...new Set(Q.miss)].map(c=>`<span>${esc(BY[c].es)} · ${esc(BY[c].cap)}</span>`).join('')}</div>`:'<p>¡Sin errores!</p>'}
+      <button class="btn" data-act="qrestart">Otra prueba</button></div>`;return}
+  const x=BY[Q.order[Q.i]],isC=Q.step==='country';
+  const answered=Q.ok!==null;
+  let body;
+  if(qmode==='choice'){
+    const key=isC?'es':'cap';
+    if(!Q.opts)Q.opts=options(x,key);
+    body=`<div class="opts">${Q.opts.map(o=>{const cls=answered?(o===x[key]?' ok':o===Q.pick?' bad':''):'';return `<button class="opt${cls}" data-act="pick" data-v="${esc(o)}"${answered?' disabled':''}>${esc(o)}</button>`}).join('')}</div>`;
+  }else{
+    body=`<form class="type" id="tf"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isC?'Escribe el país':'Escribe la capital'}" value="${esc(Q.typed)}"${answered?' disabled':''}><button class="btn" type="submit"${answered?' disabled':''}>Comprobar</button></form>`;
+  }
+  view.innerHTML=`
+  <div class="mode" role="group" aria-label="Tipo de respuesta"><button data-act="qm" data-v="choice" aria-pressed="${qmode==='choice'}">Elegir</button><button data-act="qm" data-v="type" aria-pressed="${qmode==='type'}">Escribir</button></div>
+  <div class="score"><span>Pregunta <b>${Q.i+1}</b>/${Q.order.length}</span><span>Puntos <b>${Q.right}</b></span><span>Racha <b>${Q.streak}</b></span><span>Mejor racha <b>${best()}</b></span></div>
+  <div class="quiz">
+    <div class="qcard">${shapeSVG(x.c,500,400,36)}</div>
+    <div class="qside">
+      ${!isC?`<div class="done"><span>País: <b>${esc(x.es)}</b></span></div>`:''}
+      <h2>${isC?'¿Qué país es?':'¿Cuál es la capital?'}</h2>
+      ${body}
+      <div class="fb ${Q.ok===true?'ok':Q.ok===false?'bad':''}" aria-live="polite">${Q.msg}</div>
+      ${answered?`<div class="acts" style="justify-content:flex-start"><button class="btn" data-act="next" id="nextb">${isC?'Ahora la capital →':'Siguiente →'}</button></div>`:''}
+    </div>
+  </div>`;
+  if(qmode==='type'&&!answered){const i=document.getElementById('ans');i.focus()}
+  if(answered)document.getElementById('nextb').focus();
+}
+function answer(v){
+  const x=BY[Q.order[Q.i]],isC=Q.step==='country',right=isC?x.es:x.cap;
+  const ok=qmode==='choice'?v===right:check(x,v,Q.step);
+  if(ok===null)return;
+  Q.pick=v;Q.typed=v;Q.ok=ok;Q.asked++;
+  if(ok){Q.right++;Q.streak++;if(Q.streak>best())store.set('best',Q.streak);
+    const exact=qmode==='choice'||v.trim().toLowerCase()===right.toLowerCase();
+    Q.msg=exact?'¡Correcto!':`¡Correcto! Se escribe: ${esc(right)}`;
+  }else{Q.streak=0;Q.miss.push(x.c);Q.msg=`No. Es ${esc(right)}.`}
+  if(!isC&&x.note)Q.msg+=`<div class="note">${esc(x.note)}</div>`;
+  quiz();
+}
+function qnext(){
+  if(Q.step==='country')Q.step='capital';else{Q.step='country';Q.i++}
+  Q.ok=null;Q.pick=null;Q.typed='';Q.msg='';Q.opts=null;quiz();
+}
+
+/* ---------- Repasar ---------- */
+function list(){
+  view.innerHTML=`<div class="grid">${pool().map(c=>{const x=BY[c];return `<div class="mini"><div class="s">${shapeSVG(c,240,180,16)}</div><div class="t"><b>${esc(x.es)}</b><span>${STAR.replace('class="star"','class="star" style="width:14px;height:14px;vertical-align:-2px"')} ${esc(x.cap)}</span></div></div>`}).join('')}</div>`;
+}
+
+/* ---------- shell ---------- */
+function render(){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));
+  document.getElementById('chips').innerHTML=REG.map(([k,l])=>`<button data-reg="${k}" aria-pressed="${k===reg}">${l} <span style="opacity:.6">${k==='all'?C.length:C.filter(x=>x.r===k).length}</span></button>`).join('');
+  ({cards,quiz,list})[tab]();
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;store.set('tab',tab);render()});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(!b)return;reg=b.dataset.reg;store.set('reg',reg);newDeck();newQuiz();render()});
+view.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(['flip','hint','again','know','restart'].includes(a)){e.stopPropagation();return cardAct(a)}
+  if(a==='pick'&&Q.ok===null)return answer(t.dataset.v);
+  if(a==='next')return qnext();
+  if(a==='qrestart'){newQuiz();return quiz()}
+  if(a==='qm'){qmode=t.dataset.v;store.set('qmode',qmode);Q.opts=null;if(Q.ok===null){Q.typed=''}quiz()}
+});
+view.addEventListener('submit',e=>{e.preventDefault();answer(document.getElementById('ans').value)});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON'||e.metaKey||e.ctrlKey)return;
+  if(tab==='cards'&&D.queue.length){
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();cardAct('flip')}
+    else if(e.key==='ArrowLeft'&&D.flip)cardAct('again');
+    else if(e.key==='ArrowRight'&&D.flip)cardAct('know');
+    else if(e.key==='h')cardAct('hint');
+  }
+});
+newDeck();newQuiz();render();
+}
+</script>
+</body>
+</html>
