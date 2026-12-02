@@ -23,3 +23,7 @@ Works on phones and computers; nothing to install, no accounts, no tracking. Pro
 - `tools/build-map-data.mjs` – rebuilds `data.js`.
 
 Map data: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via [world-atlas](https://github.com/topojson/world-atlas).
+
+## License
+
+MIT. See `LICENSE`. Map data is public domain (Natural Earth).
