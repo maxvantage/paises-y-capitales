@@ -1,13 +1,25 @@
 # Países y capitales
 
-Flashcards and a quiz for learning the shapes and capitals of the 21 Spanish-speaking countries.
+A study app for the 21 Spanish-speaking countries: see a country highlighted on a blank map and name the country and its capital.
 
-- **Tarjetas:** flip cards, shape on the front, country + capital + locator map on the back
-- **Prueba:** multiple-choice or typed quiz (accent-forgiving, shows correct spelling)
-- **Repasar:** every shape with its country and capital on one page
+**Live:** https://maxvantage.github.io/paises-y-capitales/
 
-Each card shows the country highlighted on a blank regional map, like the class test.
+- **Tarjetas** – flashcards. The front shows the country on a blank regional map; flip for the name, capital and a star on the map. "Otra vez" brings a card back a few cards later.
+- **Prueba** – quiz. Name the country, then its capital, by picking from four choices or typing (accents optional; it shows the correct spelling).
+- **Repasar** – an answer sheet with every country, its capital and map.
 
-Open `index.html` in a browser, or enable GitHub Pages (Settings → Pages → Deploy from branch `main`, `/ (root)`).
+Works on phones and computers; nothing to install, no accounts, no tracking. Progress like best streak is saved only in the browser.
 
-Map shapes from Natural Earth via [world-atlas](https://github.com/topojson/world-atlas).
+## Notes on the answers
+
+- **Bolivia** has two capitals: Sucre (official) and La Paz (seat of government). Either is accepted.
+- **Puerto Rico** is a U.S. territory, included because Spanish is spoken there.
+- **Equatorial Guinea**'s capital is shown as Malabo, which most classes teach.
+
+## Files
+
+- `index.html` – the whole app (uses d3 and topojson-client from public CDNs).
+- `data.js` – country borders. When you change it, bump `data.js?v=` in `index.html` so browsers fetch the new copy.
+- `tools/build-map-data.mjs` – rebuilds `data.js`.
+
+Map data: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via [world-atlas](https://github.com/topojson/world-atlas).

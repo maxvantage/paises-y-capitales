@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Países y capitales</title>
+<meta name="description" content="Flashcards y prueba para aprender los 21 países donde se habla español y sus capitales en un mapa en blanco.">
+<meta property="og:title" content="Países y capitales">
+<meta property="og:description" content="Flashcards and a quiz for the 21 Spanish-speaking countries and their capitals on a blank map.">
+<meta name="theme-color" content="#2246d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232246d0'/%3E%3Cpath d='M16 5l3.2 7 7.6.7-5.8 5 1.8 7.5L16 21.3l-6.8 3.9 1.8-7.5-5.8-5 7.6-.7z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -205,6 +210,7 @@ function mapSVG(c,w,h,star){
 const mapBox=(c,star,cls='')=>`<div class="map ${cls}" data-map="${c}"${star?' data-star="1"':''}></div>`;
 function drawMaps(){view.querySelectorAll('[data-map]').forEach(el=>{const w=el.clientWidth,h=el.clientHeight;if(w<20||h<20)return;el.innerHTML=mapSVG(el.dataset.map,w,h,el.dataset.star==='1')})}
 
+try{localStorage.removeItem('pyc_reg');localStorage.removeItem('pyc_view')}catch(e){}
 let tab=store.get('tab','cards');if(!['cards','quiz','list'].includes(tab))tab='cards';
 const view=document.getElementById('view');
 const codes=C.map(x=>x.c);
