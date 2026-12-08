@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Países y capitales</title>
-<meta name="description" content="Flashcards y prueba para aprender los 35 países de América y sus capitales en un mapa en blanco.">
+<meta name="description" content="Flashcards y prueba para aprender los países de América, más España, y sus capitales en un mapa en blanco.">
 <meta property="og:title" content="Países y capitales">
-<meta property="og:description" content="Flashcards and a quiz for the 35 countries of the Americas and their capitals on a blank map.">
+<meta property="og:description" content="Flashcards and a quiz for the countries of the Americas, plus Spain, and their capitals on a blank map.">
 <meta name="theme-color" content="#2246d0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232246d0'/%3E%3Cpath d='M16 5l3.2 7 7.6.7-5.8 5 1.8 7.5L16 21.3l-6.8 3.9 1.8-7.5-5.8-5 7.6-.7z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,7 +150,7 @@ h1{font-size:26px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 {
 const C=[
@@ -169,6 +169,7 @@ const C=[
  {c:'JM',es:'Jamaica',en:'Jamaica',cap:'Kingston',ce:'Kingston',r:'car',ll:[[-76.79,17.97]]},
  {c:'HT',es:'Haití',en:'Haiti',cap:'Puerto Príncipe',ce:'Port-au-Prince',r:'car',ll:[[-72.34,18.54]]},
  {c:'DO',es:'República Dominicana',en:'Dominican Republic',cap:'Santo Domingo',ce:'Santo Domingo',r:'car',ll:[[-69.93,18.49]],a:['rep dominicana','dominicana']},
+ {c:'PR',es:'Puerto Rico',en:'Puerto Rico',cap:'San Juan',ce:'San Juan',r:'car',ll:[[-66.11,18.47]],note:'Puerto Rico es un territorio de Estados Unidos, pero se habla español.'},
  {c:'KN',es:'San Cristóbal y Nieves',en:'Saint Kitts and Nevis',cap:'Basseterre',ce:'Basseterre',r:'ant',ll:[[-62.72,17.30]],a:['st kitts and nevis','san cristobal']},
  {c:'AG',es:'Antigua y Barbuda',en:'Antigua and Barbuda',cap:'Saint John\'s',ce:'Saint John\'s',r:'ant',ll:[[-61.85,17.12]],ca:['st johns','san juan']},
  {c:'DM',es:'Dominica',en:'Dominica',cap:'Roseau',ce:'Roseau',r:'ant',ll:[[-61.39,15.30]]},
@@ -188,13 +189,14 @@ const C=[
  {c:'PY',es:'Paraguay',en:'Paraguay',cap:'Asunción',ce:'Asunción',r:'sud',ll:[[-57.58,-25.26]]},
  {c:'CL',es:'Chile',en:'Chile',cap:'Santiago',ce:'Santiago',r:'sud',ll:[[-70.67,-33.45]],ca:['santiago de chile']},
  {c:'AR',es:'Argentina',en:'Argentina',cap:'Buenos Aires',ce:'Buenos Aires',r:'sud',ll:[[-58.38,-34.6]]},
- {c:'UY',es:'Uruguay',en:'Uruguay',cap:'Montevideo',ce:'Montevideo',r:'sud',ll:[[-56.16,-34.9]]}
+ {c:'UY',es:'Uruguay',en:'Uruguay',cap:'Montevideo',ce:'Montevideo',r:'sud',ll:[[-56.16,-34.9]]},
+ {c:'ES',es:'España',en:'Spain',cap:'Madrid',ce:'Madrid',r:'eu',ll:[[-3.70,40.42]]}
 ];
 const BY=Object.fromEntries(C.map(x=>[x.c,x]));
-const NUM={CA:124,US:840,MX:484,GT:320,BZ:84,HN:340,SV:222,NI:558,CR:188,PA:591,CU:192,BS:44,JM:388,HT:332,DO:214,KN:659,AG:28,DM:212,LC:662,VC:670,BB:52,GD:308,TT:780,CO:170,VE:862,GY:328,SR:740,EC:218,PE:604,BR:76,BO:68,PY:600,CL:152,AR:32,UY:858};
-const FR={can:[[-140,40],[-50,70]],us:[[-125,24],[-66,50]],mx:[[-117,14],[-86,32.5]],ca:[[-92.5,7],[-77,18.8]],car:[[-85.5,16.5],[-67.5,27.5]],ant:[[-64.5,9.8],[-58.5,18]],sa:[[-82,-55.5],[-35,12.5]]};
+const NUM={CA:124,US:840,MX:484,GT:320,BZ:84,HN:340,SV:222,NI:558,CR:188,PA:591,CU:192,BS:44,JM:388,HT:332,DO:214,KN:659,AG:28,DM:212,LC:662,VC:670,BB:52,GD:308,TT:780,CO:170,VE:862,GY:328,SR:740,EC:218,PE:604,BR:76,BO:68,PY:600,CL:152,AR:32,UY:858,PR:630,ES:724};
+const FR={can:[[-140,40],[-50,70]],us:[[-125,24],[-66,50]],mx:[[-117,14],[-86,32.5]],ca:[[-92.5,7],[-77,18.8]],car:[[-85.5,16.5],[-63,27.5]],es:[[-10.5,35],[5,44.5]],ant:[[-64.5,9.8],[-58.5,18]],sa:[[-82,-55.5],[-35,12.5]]};
 const CAPS=Object.fromEntries(C.map(x=>[x.c,x.ll]));
-const FRAME=c=>({CA:'can',US:'us',MX:'mx'}[c]||{cam:'ca',car:'car',ant:'ant',sud:'sa'}[BY[c].r]);
+const FRAME=c=>({CA:'can',US:'us',MX:'mx',ES:'es'}[c]||{cam:'ca',car:'car',ant:'ant',sud:'sa'}[BY[c].r]);
 const store={get(k,d){try{const v=localStorage.getItem('pyc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pyc_'+k,JSON.stringify(v))}catch(e){}}};
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

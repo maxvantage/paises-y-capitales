@@ -1,6 +1,6 @@
 # Países y capitales
 
-A study app for the 35 countries of the Americas (North, Central and South America and the Caribbean): see a country highlighted on a blank map and name the country and its capital. Names are in Spanish, with English shown too; typed answers are accepted in either language.
+A study app for the 35 countries of the Americas (North, Central and South America and the Caribbean), plus Puerto Rico and Spain: see a country highlighted on a blank map and name the country and its capital. Names are in Spanish, with English shown too; typed answers are accepted in either language.
 
 **Live:** https://maxvantage.github.io/paises-y-capitales/
 
@@ -13,7 +13,8 @@ Works on phones and computers; nothing to install, no accounts, no tracking. Pro
 ## Notes on the answers
 
 - **Bolivia** has two capitals: Sucre (official) and La Paz (seat of government). Either is accepted.
-- Only independent countries are included (no territories such as Puerto Rico or Greenland).
+- **Puerto Rico** is a U.S. territory, included because Spanish is spoken there. Other territories (such as Greenland) are not included.
+- **Spain** is included for Spanish class, shown on its own map of the Iberian Peninsula.
 
 ## Files
 
