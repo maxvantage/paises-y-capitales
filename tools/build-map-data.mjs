@@ -7,7 +7,7 @@ import * as ts from 'topojson-simplify';
 import { geoBounds } from 'd3-geo';
 const p = +process.argv[2];
 let t = JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-50m.json'));
-const boxes = [[-125,-60,-25,40],[-20,-10,25,50]];
+const boxes = [[-170,-60,-20,84]];
 const hit = f => { if (+f.id === 840) return true; const [[x0,y0],[x1,y1]] = geoBounds(f); if (x1 - x0 > 180 || x1 < x0) return false; return boxes.some(([a,b,c,d]) => x1 > a && x0 < c && y1 > b && y0 < d); };
 const feats = tc.feature(t, t.objects.countries).features;
 const keep = new Set(feats.filter(hit).map(f => f.id));

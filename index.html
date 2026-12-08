@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Países y capitales</title>
-<meta name="description" content="Flashcards y prueba para aprender los 21 países donde se habla español y sus capitales en un mapa en blanco.">
+<meta name="description" content="Flashcards y prueba para aprender los 35 países de América y sus capitales en un mapa en blanco.">
 <meta property="og:title" content="Países y capitales">
-<meta property="og:description" content="Flashcards and a quiz for the 21 Spanish-speaking countries and their capitals on a blank map.">
+<meta property="og:description" content="Flashcards and a quiz for the 35 countries of the Americas and their capitals on a blank map.">
 <meta name="theme-color" content="#2246d0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232246d0'/%3E%3Cpath d='M16 5l3.2 7 7.6.7-5.8 5 1.8 7.5L16 21.3l-6.8 3.9 1.8-7.5-5.8-5 7.6-.7z' fill='%23ffc83d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@ h1{font:800 clamp(28px,5vw,44px)/1.05 'Baloo 2',system-ui,sans-serif;letter-spac
 .map .t{fill:var(--sun);stroke:#5c4300;stroke-width:1.3;stroke-linejoin:round}
 .map .r{fill:none;stroke:var(--coral);stroke-width:3}
 .map .cs{fill:var(--coral);stroke:#7a1b12;stroke-width:1.2}
-.tag{position:absolute;left:14px;top:12px;z-index:1;color:#141a33;background:#ffffffe0;padding:2px 12px;border-radius:99px;font-weight:800;font-size:15px}
+.tag{position:absolute;left:14px;top:12px;z-index:1;color:#141a33;background:#ffffffe0;padding:2px 12px;border-radius:99px;font-weight:800;font-size:15px;box-shadow:0 0 0 1.5px #7d89b0}
 /* flashcard */
 .card{flex:1;min-height:0;width:100%;max-width:780px;margin:0 auto;perspective:1400px;cursor:pointer}
 .inner{position:relative;height:100%;transition:transform .55s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
@@ -150,39 +150,53 @@ h1{font-size:26px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 {
 const C=[
- {c:'MX',es:'México',en:'Mexico',cap:'Ciudad de México',ce:'Mexico City',r:'cam',ca:['mexico','cdmx','mexico city','ciudad de mexico','mexico df']},
- {c:'GT',es:'Guatemala',en:'Guatemala',cap:'Ciudad de Guatemala',ce:'Guatemala City',r:'cam',ca:['guatemala','guatemala city']},
- {c:'HN',es:'Honduras',en:'Honduras',cap:'Tegucigalpa',ce:'Tegucigalpa',r:'cam'},
- {c:'SV',es:'El Salvador',en:'El Salvador',cap:'San Salvador',ce:'San Salvador',r:'cam',a:['salvador']},
- {c:'NI',es:'Nicaragua',en:'Nicaragua',cap:'Managua',ce:'Managua',r:'cam'},
- {c:'CR',es:'Costa Rica',en:'Costa Rica',cap:'San José',ce:'San José',r:'cam'},
- {c:'PA',es:'Panamá',en:'Panama',cap:'Ciudad de Panamá',ce:'Panama City',r:'cam',ca:['panama','panama city']},
- {c:'CU',es:'Cuba',en:'Cuba',cap:'La Habana',ce:'Havana',r:'car',ca:['habana','havana']},
- {c:'DO',es:'República Dominicana',en:'Dominican Republic',cap:'Santo Domingo',ce:'Santo Domingo',r:'car',a:['rep dominicana','dominicana']},
- {c:'PR',es:'Puerto Rico',en:'Puerto Rico',cap:'San Juan',ce:'San Juan',r:'car',note:'Puerto Rico es un territorio de Estados Unidos, pero se habla español.'},
- {c:'CO',es:'Colombia',en:'Colombia',cap:'Bogotá',ce:'Bogotá',r:'sud'},
- {c:'VE',es:'Venezuela',en:'Venezuela',cap:'Caracas',ce:'Caracas',r:'sud'},
- {c:'EC',es:'Ecuador',en:'Ecuador',cap:'Quito',ce:'Quito',r:'sud'},
- {c:'PE',es:'Perú',en:'Peru',cap:'Lima',ce:'Lima',r:'sud'},
- {c:'BO',es:'Bolivia',en:'Bolivia',cap:'Sucre y La Paz',ce:'Sucre and La Paz',r:'sud',ca:['sucre','la paz','la paz y sucre','sucre la paz','la paz sucre'],note:'Bolivia tiene dos: Sucre es la capital oficial y La Paz es la sede del gobierno.'},
- {c:'CL',es:'Chile',en:'Chile',cap:'Santiago',ce:'Santiago',r:'sud',ca:['santiago de chile']},
- {c:'AR',es:'Argentina',en:'Argentina',cap:'Buenos Aires',ce:'Buenos Aires',r:'sud'},
- {c:'UY',es:'Uruguay',en:'Uruguay',cap:'Montevideo',ce:'Montevideo',r:'sud'},
- {c:'PY',es:'Paraguay',en:'Paraguay',cap:'Asunción',ce:'Asunción',r:'sud'},
- {c:'ES',es:'España',en:'Spain',cap:'Madrid',ce:'Madrid',r:'eu'},
- {c:'GQ',es:'Guinea Ecuatorial',en:'Equatorial Guinea',cap:'Malabo',ce:'Malabo',r:'eu',note:'Malabo está en la isla de Bioko, arriba de la parte continental.'}
+ {c:'CA',es:'Canadá',en:'Canada',cap:'Ottawa',ce:'Ottawa',r:'na',ll:[[-75.70,45.42]]},
+ {c:'US',es:'Estados Unidos',en:'United States',cap:'Washington D. C.',ce:'Washington, D.C.',r:'na',ll:[[-77.04,38.90]],a:['eeuu','ee uu','usa','eua','estados unidos de america','united states of america','us'],ca:['washington','washington dc','washington d c']},
+ {c:'MX',es:'México',en:'Mexico',cap:'Ciudad de México',ce:'Mexico City',r:'cam',ll:[[-99.13,19.43]],ca:['mexico','cdmx','mexico city','mexico df']},
+ {c:'GT',es:'Guatemala',en:'Guatemala',cap:'Ciudad de Guatemala',ce:'Guatemala City',r:'cam',ll:[[-90.51,14.63]],ca:['guatemala','guatemala city']},
+ {c:'BZ',es:'Belice',en:'Belize',cap:'Belmopán',ce:'Belmopan',r:'cam',ll:[[-88.77,17.25]]},
+ {c:'HN',es:'Honduras',en:'Honduras',cap:'Tegucigalpa',ce:'Tegucigalpa',r:'cam',ll:[[-87.19,14.07]]},
+ {c:'SV',es:'El Salvador',en:'El Salvador',cap:'San Salvador',ce:'San Salvador',r:'cam',ll:[[-89.19,13.69]],a:['salvador']},
+ {c:'NI',es:'Nicaragua',en:'Nicaragua',cap:'Managua',ce:'Managua',r:'cam',ll:[[-86.24,12.11]]},
+ {c:'CR',es:'Costa Rica',en:'Costa Rica',cap:'San José',ce:'San José',r:'cam',ll:[[-84.08,9.93]]},
+ {c:'PA',es:'Panamá',en:'Panama',cap:'Ciudad de Panamá',ce:'Panama City',r:'cam',ll:[[-79.52,8.98]],ca:['panama','panama city']},
+ {c:'CU',es:'Cuba',en:'Cuba',cap:'La Habana',ce:'Havana',r:'car',ll:[[-82.37,23.11]],ca:['habana','havana']},
+ {c:'BS',es:'Bahamas',en:'The Bahamas',cap:'Nasáu',ce:'Nassau',r:'car',ll:[[-77.35,25.05]],a:['las bahamas'],ca:['nassau']},
+ {c:'JM',es:'Jamaica',en:'Jamaica',cap:'Kingston',ce:'Kingston',r:'car',ll:[[-76.79,17.97]]},
+ {c:'HT',es:'Haití',en:'Haiti',cap:'Puerto Príncipe',ce:'Port-au-Prince',r:'car',ll:[[-72.34,18.54]]},
+ {c:'DO',es:'República Dominicana',en:'Dominican Republic',cap:'Santo Domingo',ce:'Santo Domingo',r:'car',ll:[[-69.93,18.49]],a:['rep dominicana','dominicana']},
+ {c:'KN',es:'San Cristóbal y Nieves',en:'Saint Kitts and Nevis',cap:'Basseterre',ce:'Basseterre',r:'ant',ll:[[-62.72,17.30]],a:['st kitts and nevis','san cristobal']},
+ {c:'AG',es:'Antigua y Barbuda',en:'Antigua and Barbuda',cap:'Saint John\'s',ce:'Saint John\'s',r:'ant',ll:[[-61.85,17.12]],ca:['st johns','san juan']},
+ {c:'DM',es:'Dominica',en:'Dominica',cap:'Roseau',ce:'Roseau',r:'ant',ll:[[-61.39,15.30]]},
+ {c:'LC',es:'Santa Lucía',en:'Saint Lucia',cap:'Castries',ce:'Castries',r:'ant',ll:[[-60.99,14.01]],a:['st lucia']},
+ {c:'VC',es:'San Vicente y las Granadinas',en:'Saint Vincent and the Grenadines',cap:'Kingstown',ce:'Kingstown',r:'ant',ll:[[-61.22,13.16]],a:['san vicente','san vicente y granadinas','st vincent and the grenadines','saint vincent']},
+ {c:'BB',es:'Barbados',en:'Barbados',cap:'Bridgetown',ce:'Bridgetown',r:'ant',ll:[[-59.62,13.10]]},
+ {c:'GD',es:'Granada',en:'Grenada',cap:'Saint George\'s',ce:'Saint George\'s',r:'ant',ll:[[-61.75,12.06]],ca:['st georges','san jorge']},
+ {c:'TT',es:'Trinidad y Tobago',en:'Trinidad and Tobago',cap:'Puerto España',ce:'Port of Spain',r:'ant',ll:[[-61.51,10.65]],a:['trinidad']},
+ {c:'CO',es:'Colombia',en:'Colombia',cap:'Bogotá',ce:'Bogotá',r:'sud',ll:[[-74.07,4.71]]},
+ {c:'VE',es:'Venezuela',en:'Venezuela',cap:'Caracas',ce:'Caracas',r:'sud',ll:[[-66.88,10.49]]},
+ {c:'GY',es:'Guyana',en:'Guyana',cap:'Georgetown',ce:'Georgetown',r:'sud',ll:[[-58.16,6.80]]},
+ {c:'SR',es:'Surinam',en:'Suriname',cap:'Paramaribo',ce:'Paramaribo',r:'sud',ll:[[-55.20,5.85]],a:['suriname']},
+ {c:'EC',es:'Ecuador',en:'Ecuador',cap:'Quito',ce:'Quito',r:'sud',ll:[[-78.47,-0.18]]},
+ {c:'PE',es:'Perú',en:'Peru',cap:'Lima',ce:'Lima',r:'sud',ll:[[-77.04,-12.05]]},
+ {c:'BR',es:'Brasil',en:'Brazil',cap:'Brasilia',ce:'Brasília',r:'sud',ll:[[-47.88,-15.79]]},
+ {c:'BO',es:'Bolivia',en:'Bolivia',cap:'Sucre y La Paz',ce:'Sucre and La Paz',r:'sud',ll:[[-65.26,-19.03],[-68.15,-16.5]],ca:['sucre','la paz','la paz y sucre','sucre la paz','la paz sucre'],note:'Bolivia tiene dos: Sucre es la capital oficial y La Paz es la sede del gobierno.'},
+ {c:'PY',es:'Paraguay',en:'Paraguay',cap:'Asunción',ce:'Asunción',r:'sud',ll:[[-57.58,-25.26]]},
+ {c:'CL',es:'Chile',en:'Chile',cap:'Santiago',ce:'Santiago',r:'sud',ll:[[-70.67,-33.45]],ca:['santiago de chile']},
+ {c:'AR',es:'Argentina',en:'Argentina',cap:'Buenos Aires',ce:'Buenos Aires',r:'sud',ll:[[-58.38,-34.6]]},
+ {c:'UY',es:'Uruguay',en:'Uruguay',cap:'Montevideo',ce:'Montevideo',r:'sud',ll:[[-56.16,-34.9]]}
 ];
 const BY=Object.fromEntries(C.map(x=>[x.c,x]));
-const NUM={MX:484,GT:320,HN:340,SV:222,NI:558,CR:188,PA:591,CU:192,DO:214,PR:630,CO:170,VE:862,EC:218,PE:604,BO:68,CL:152,AR:32,UY:858,PY:600,ES:724,GQ:226};
-const FR={mx:[[-117,14],[-86,32.5]],ca:[[-92.5,7],[-77,17.5]],car:[[-85.5,16.5],[-64.5,24]],sa:[[-82,-55.5],[-35,12.5]],es:[[-10.5,35],[5,44.5]],gq:[[5,-2.5],[15,6.5]]};
-const CAPS={MX:[[-99.13,19.43]],GT:[[-90.51,14.63]],HN:[[-87.19,14.07]],SV:[[-89.19,13.69]],NI:[[-86.24,12.11]],CR:[[-84.08,9.93]],PA:[[-79.52,8.98]],CU:[[-82.37,23.11]],DO:[[-69.93,18.49]],PR:[[-66.11,18.47]],CO:[[-74.07,4.71]],VE:[[-66.88,10.49]],EC:[[-78.47,-.18]],PE:[[-77.04,-12.05]],BO:[[-65.26,-19.03],[-68.15,-16.5]],CL:[[-70.67,-33.45]],AR:[[-58.38,-34.6]],UY:[[-56.16,-34.9]],PY:[[-57.58,-25.26]],ES:[[-3.7,40.42]],GQ:[[8.78,3.75]]};
-const FRAME=c=>({MX:'mx',ES:'es',GQ:'gq',CU:'car',DO:'car',PR:'car'}[c]||(BY[c].r==='cam'?'ca':'sa'));
+const NUM={CA:124,US:840,MX:484,GT:320,BZ:84,HN:340,SV:222,NI:558,CR:188,PA:591,CU:192,BS:44,JM:388,HT:332,DO:214,KN:659,AG:28,DM:212,LC:662,VC:670,BB:52,GD:308,TT:780,CO:170,VE:862,GY:328,SR:740,EC:218,PE:604,BR:76,BO:68,PY:600,CL:152,AR:32,UY:858};
+const FR={can:[[-140,40],[-50,70]],us:[[-125,24],[-66,50]],mx:[[-117,14],[-86,32.5]],ca:[[-92.5,7],[-77,18.8]],car:[[-85.5,16.5],[-67.5,27.5]],ant:[[-64.5,9.8],[-58.5,18]],sa:[[-82,-55.5],[-35,12.5]]};
+const CAPS=Object.fromEntries(C.map(x=>[x.c,x.ll]));
+const FRAME=c=>({CA:'can',US:'us',MX:'mx'}[c]||{cam:'ca',car:'car',ant:'ant',sud:'sa'}[BY[c].r]);
 const store={get(k,d){try{const v=localStorage.getItem('pyc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pyc_'+k,JSON.stringify(v))}catch(e){}}};
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const STARD='M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z';
@@ -203,7 +217,7 @@ function mapSVG(c,w,h,star){
   const p=d3.geoMercator().fitExtent([[8,8],[w-8,h-8]],{type:'MultiPoint',coordinates:FR[FRAME(c)]}).clipExtent([[-4,-4],[w+4,h+4]]),g=d3.geoPath(p);
   const o=ALL.map(f=>f===FEAT[c]?'':g(f)).filter(Boolean).map(d=>`<path class="o" d="${d}"/>`).join('');
   const b=g.bounds(MAIN[c]),big=Math.max(b[1][0]-b[0][0],b[1][1]-b[0][1]);
-  const ring=big<34?`<circle class="r" cx="${(b[0][0]+b[1][0])/2}" cy="${(b[0][1]+b[1][1])/2}" r="${big/2+12}"/>`:'';
+  const ring=big<Math.max(14,Math.min(w,h)*.08)?`<circle class="r" cx="${(b[0][0]+b[1][0])/2}" cy="${(b[0][1]+b[1][1])/2}" r="${big/2+12}"/>`:'';
   const caps=star?CAPS[c].map(ll=>{const [x,y]=p(ll);return `<path class="cs" transform="translate(${x-11},${y-11}) scale(.92)" d="${STARD}"/>`}).join(''):'';
   return `<svg viewBox="0 0 ${w} ${h}" aria-label="Mapa en blanco con un país marcado">${o}<path class="t" d="${g(FEAT[c])}"/>${ring}${caps}</svg>`;
 }
